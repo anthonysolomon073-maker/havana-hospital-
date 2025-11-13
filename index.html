@@ -21,8 +21,8 @@
             font-size: 28px;
             cursor: pointer;
             padding: 15px;
-            background-color: red;
-            color: white;
+            background-color: white;
+            color: rgb(243, 16, 16);
             position: fixed;
             top: 10px;
             right: 20px;
@@ -31,9 +31,10 @@
             border-radius: 5px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
         }
-        
+
         .menu-toggle:hover {
-            background-color: darkred;
+            background-color: red;
+            color: white;
         }
 
         /* Sidebar */
@@ -274,7 +275,7 @@
             border-top: 1px solid #ddd;
         }
 
-        /* Our Services */
+        /* Our Services - WITH HOVER EFFECT */
         .ourservices {
             background-color: whitesmoke;
             padding: 40px 20px;
@@ -290,34 +291,64 @@
             font-size: clamp(24px, 5vw, 36px);
         }
 
-        .our {
-            background-color: white;
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
             margin-bottom: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            background-color: white;
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            height: 350px;
+            cursor: pointer;
         }
 
-        .car {
-            background-color: red;
+        .service-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: crimson;
             color: white;
-            font-size: clamp(18px, 3vw, 22px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
             text-align: center;
-            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
         }
 
-        .offer {
-            padding: 30px 20px;
-            text-align: center;
-            line-height: 1.8;
-            font-size: clamp(14px, 2.5vw, 16px);
+        .service-card:hover .service-overlay {
+            opacity: 1;
         }
 
-        .offer img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .service-overlay h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .service-overlay p {
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         /* Our Specialties */
@@ -484,16 +515,18 @@
 
         /* Responsive Design */
         @media (min-width: 768px) {
-            .topbox {
-                margin-top: 0;
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            body {
-                transition: margin-left 0.3s ease;
+            .service-card {
+                height: 400px;
             }
-            
-            body.sidebar-open {
-                margin-left: 250px;
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
 
@@ -522,6 +555,10 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
@@ -599,80 +636,83 @@
         </div>
     </div>
 
+    <!-- Our Services with Hover Effect -->
     <div class="ourservices">
         <div class="re2">
             <h1>Our Services</h1>
         </div>
 
-        <div class="our">
-            <div class="car"><b>Cardiology</b></div>
-            <div class="offer">
+        <div class="services-grid">
+            <div class="service-card">
                 <img src="image/service_cardiology.jpg" alt="Cardiology">
-                Our Cardiology Department offers a variety of diagnostic Cardiology procedures to determine underlying heart diseases and/or abnormalities and problems with the heart. These procedures help your doctor determine the course of treatment to help you maintain a healthy and productive life.
+                <div class="service-overlay">
+                    <h3>Cardiology</h3>
+                    <p>Our Cardiology Department offers a variety of diagnostic procedures to determine underlying heart diseases and abnormalities. These procedures help maintain a healthy life.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Physiotherapy</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_physiotherapy.jpg" alt="Physiotherapy">
-                We provide the best physiotherapy/physical therapy and rehabilitation to all ages with our multi-disciplinary team that is experienced with a variety of health care needs. Our treatment encompasses the present problems as well as the injury prevention measures for posterity.
+                <div class="service-overlay">
+                    <h3>Physiotherapy</h3>
+                    <p>We provide the best physiotherapy and rehabilitation to all ages with our multi-disciplinary team experienced with various health care needs.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Paediatrics</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_pediatrics.jpg" alt="Paediatrics">
-                The children outpatient unit hosts a variety of clinics. These cover both general Paediatric and specialist services.
+                <div class="service-overlay">
+                    <h3>Paediatrics</h3>
+                    <p>The children outpatient unit hosts a variety of clinics covering both general Paediatric and specialist services.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Oncology</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_oncology.jpg" alt="Oncology">
-                Delivering quality outpatient care to patients with all types of cancer. Our services include: Outpatient Chemotherapy Administration Treatment of Blood Disorders, Comprehensive Consultation and Follow-up Care by Oncologist/Hematologist.
+                <div class="service-overlay">
+                    <h3>Oncology</h3>
+                    <p>Delivering quality outpatient care to patients with all types of cancer including chemotherapy and comprehensive consultation.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Dermatology</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_dermatology.png" alt="Dermatology">
-                We excel at diagnosing and treating conditions affecting the skin, hair, and nails. Patients have trusted us for years to receive the most advanced treatment in medical, surgical, and cosmetic dermatology.
+                <div class="service-overlay">
+                    <h3>Dermatology</h3>
+                    <p>We excel at diagnosing and treating conditions affecting the skin, hair, and nails with advanced treatment options.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Laboratory Services</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_laboratory.jpg" alt="Laboratory Services">
-                Havana Specialist Hospital's full-service, hospital-based laboratory operates 24 hours a day, seven days a week, serving both inpatient and Emergency Department needs. Services are also extended to physicians' offices, nursing homes, employers, outpatients, and homebound patients.
+                <div class="service-overlay">
+                    <h3>Laboratory Services</h3>
+                    <p>Our full-service laboratory operates 24/7 serving both inpatient and Emergency Department needs.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Gastroenterology</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_gastroenterology.jpg" alt="Gastroenterology">
-                Gastroenterology essentially addresses diseases of the esophagus, stomach, small intestine, colon and rectum, pancreas, gallbladder, bile ducts, and liver. We are dedicated to the management of diseases of the digestive and hepatobiliary diseases in both children and adults.
+                <div class="service-overlay">
+                    <h3>Gastroenterology</h3>
+                    <p>We address diseases of the digestive system including esophagus, stomach, intestines, liver, and pancreas.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Dietetic Services</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_dietetic (1).jpg" alt="Dietetic Services">
-                Our dietitians provide dietetic counselling and nutritional intervention to reduce the risk of diet-related diseases and promote health through proper eating habits.
+                <div class="service-overlay">
+                    <h3>Dietetic Services</h3>
+                    <p>Our dietitians provide counselling and nutritional intervention to promote health through proper eating habits.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="our">
-            <div class="car"><b>Radiology</b></div>
-            <div class="offer">
+            <div class="service-card">
                 <img src="image/service_radiology.jpg" alt="Radiology">
-                The Imaging Department of Havana Specialist Hospital is dedicated to offering our community a complete range of diagnostic imaging procedures.
+                <div class="service-overlay">
+                    <h3>Radiology</h3>
+                    <p>Our Imaging Department offers a complete range of diagnostic imaging procedures for our community.</p>
+                </div>
             </div>
         </div>
 
@@ -681,6 +721,7 @@
         </div>
     </div>
 
+    <!-- Our Specialties -->
     <div class="ourspecialities">
         <section>
             <div class="general2">
@@ -722,6 +763,7 @@
         </section>
     </div>
 
+    <!-- Appointment Section -->
     <div class="makeapp">
         <div class="insidemake">
             <h2>Make An Appointment</h2>
@@ -746,7 +788,7 @@
 
     <div style="background-color: white; padding: 40px 20px; text-align: center;">
         <h2 style="color: red; margin-bottom: 20px;">VISITING</h2>
-        <div class="car">
+        <div style="background-color: red; color: white; padding: 20px; border-radius: 8px;">
             Continually assessing our services provision to enable us deliver up-to-the-minute healthcare for the benefit of our patients.
         </div>
     </div>
@@ -785,18 +827,11 @@
     <script>
         const menuToggle = document.getElementById('menu-toggle');
         const sidebar = document.getElementById('sidebar');
-        const body = document.body;
 
         menuToggle.addEventListener('click', function() {
             sidebar.classList.toggle('open');
-            
-            // On desktop, shift the body content
-            if (window.innerWidth >= 768) {
-                body.classList.toggle('sidebar-open');
-            }
         });
 
-        // Close sidebar when clicking outside on mobile only
         document.addEventListener('click', function(event) {
             if (window.innerWidth < 768) {
                 const isClickInsideSidebar = sidebar.contains(event.target);
@@ -805,15 +840,6 @@
                 if (!isClickInsideSidebar && !isClickOnToggle && sidebar.classList.contains('open')) {
                     sidebar.classList.remove('open');
                 }
-            }
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth >= 768 && sidebar.classList.contains('open')) {
-                body.classList.add('sidebar-open');
-            } else if (window.innerWidth < 768) {
-                body.classList.remove('sidebar-open');
             }
         });
     </script>
